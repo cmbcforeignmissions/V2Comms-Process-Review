@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMBC Communications Process — Team Review</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Playfair+Display:wght@700;800&display=swap');
+
+:root {
+  --burgundy:   #6B1E2E;
+  --burg-light: #F7EAEC;
+  --burg-mid:   #9B3045;
+  --gold:       #C9A227;
+  --gold-light: #FEF8E7;
+  --navy:       #1F3864;
+  --navy-light: #EBF0F8;
+  --dgray:      #3A3A3A;
+  --mgray:      #595959;
+  --lgray:      #F4F4F4;
+  --border:     #E0E0E0;
+  --white:      #FFFFFF;
+  --green:      #0E7C86;
+  --green-lt:   #E0F4F5;
+  --teal:       #0E7C86;
+  --teal-lt:    #E0F4F5;
+  --slate:      #708090;
+  --slate-lt:   #ECEEF0;
+  --orange:     #C45E00;
+  --orange-lt:  #FDF0E6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background: #F0EEE9;
+  color: var(--dgray);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ── WRAPPER ── */
+.doc-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.10);
+}
+
+/* ── HEADER BANNER ── */
+.doc-header {
+  background: var(--burgundy);
+  padding: 32px 48px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.doc-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 220px; height: 100%;
+  background: linear-gradient(135deg, transparent 40%, rgba(201,162,39,0.18) 100%);
+}
+.doc-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.church-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.doc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--white);
+  line-height: 1.2;
+}
+.doc-title span { color: var(--gold); }
+.doc-badge {
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+.doc-meta {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 6px;
+}
+
+/* ── INTRO ── */
+.intro-band {
+  background: var(--burg-light);
+  border-left: 5px solid var(--burgundy);
+  padding: 18px 48px;
+}
+.intro-band p {
+  font-size: 13px;
+  color: var(--burgundy);
+  line-height: 1.7;
+}
+.intro-band strong { font-weight: 700; }
+
+/* ── TOC ── */
+.toc-band {
+  padding: 20px 48px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toc-label {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.5);
+  margin-right: 4px;
+  white-space: nowrap;
+}
+.toc-link {
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.toc-link:hover { background: rgba(255,255,255,0.2); }
+.toc-link.gold { background: var(--gold); border-color: var(--gold); }
+
+/* ── SECTION WRAPPER ── */
+.section {
+  padding: 36px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--burgundy);
+  margin-bottom: 10px;
+}
+.section-subtitle {
+  font-size: 12.5px;
+  color: var(--mgray);
+  margin-bottom: 24px;
+  line-height: 1.6;
+  max-width: 700px;
+}
+
+/* ── FORM COMPARISON ── */
+.form-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.form-card {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.form-card-head {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.form-card-head h3 {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.3;
+}
+.form-card-head .tag {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.2);
+  padding: 3px 8px;
+  border-radius: 10px;
+  color: var(--white);
+  white-space: nowrap;
+}
+.form-field-list {
+  padding: 14px 16px;
+  background: var(--lgray);
+}
+.ff-group {
+  margin-bottom: 12px;
+}
+.ff-group-label {
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mgray);
+  margin-bottom: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+}
+.ff-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 0;
+  font-size: 11.5px;
+  color: var(--dgray);
+}
+.ff-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ff-missing {
+  background: #E8E8E8;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #999;
+  font-style: italic;
+  margin-top: 6px;
+}
+
+/* ── PROPOSED FORM ── */
+.proposed-form {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.pf-header {
+  background: var(--navy);
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.pf-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--white);
+}
+.pf-header p {
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+
+/* color legend */
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  background: var(--navy-light);
+  border-bottom: 1px solid var(--border);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--mgray);
+  font-weight: 700;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* form body */
+.pf-body {
+  padding: 18px 20px;
+}
+.pf-section {
+  margin-bottom: 18px;
+}
+.pf-section-label {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pf-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.pf-field {
+  border-radius: 6px;
+  padding: 8px 11px;
+  border-left: 3px solid transparent;
+}
+.pf-field label {
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 3px;
+}
+.pf-field .input-mock {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 4px;
+  height: 24px;
+  font-size: 11px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  color: #aaa;
+  font-style: italic;
+}
+.pf-field .who-badge {
+  font-size: 9px;
+  font-weight: 700;
+  margin-top: 4px;
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+/* field color themes */
+.field-burg {
+  background: var(--burg-light);
+  border-left-color: var(--burgundy);
+}
+.field-burg label { color: var(--burg-mid); }
+.field-burg .who-badge { background: var(--burgundy); color: white; }
+
+.field-gold {
+  background: var(--gold-light);
+  border-left-color: var(--gold);
+}
+.field-gold label { color: #8B6A0A; }
+.field-gold .who-badge { background: var(--gold); color: white; }
+
+.field-navy {
+  background: var(--navy-light);
+  border-left-color: var(--navy);
+}
+.field-navy label { color: var(--navy); }
+.field-navy .who-badge { background: var(--navy); color: white; }
+
+.field-gray {
+  background: #F0F0F0;
+  border-left-color: var(--dgray);
+}
+.field-gray label { color: var(--dgray); }
+.field-gray .who-badge { background: var(--dgray); color: white; }
+
+.field-green {
+  background: var(--green-lt);
+  border-left-color: var(--green);
+}
+.field-green label { color: var(--green); }
+.field-green .who-badge { background: var(--green); color: white; }
+
+/* checkbox mock */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+.cb-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.cb-box {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid #aaa;
+  border-radius: 2px;
+  background: white;
+  flex-shrink: 0;
+}
+.cb-box.checked {
+  background: var(--navy);
+  border-color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cb-box.checked::after {
+  content: '✓';
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* conditional note */
+.conditional-note {
+  font-size: 10px;
+  color: var(--green);
+  font-style: italic;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.conditional-note::before { content: '↳'; font-style: normal; font-weight: 700; }
+
+/* divider */
+.pf-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 14px 0;
+}
+
+/* ── FLOW SECTION ── */
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.flow-step {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+}
+.fs-head {
+  padding: 9px 11px 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fs-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--white);
+  flex-shrink: 0;
+}
+.fs-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+}
+.fs-body {
+  background: var(--lgray);
+  padding: 9px 11px;
+}
+.fs-owner {
+  font-size: 9.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+.fs-desc {
+  font-size: 11px;
+  color: var(--mgray);
+  line-height: 1.5;
+}
+
+.connector-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--mgray);
+  font-style: italic;
+  margin: 4px 0 14px;
+}
+.connector-line::before, .connector-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* deadline */
+.deadline-box {
+  background: var(--gold-light);
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.deadline-icon { font-size: 24px; flex-shrink: 0; }
+.deadline-box h4 { font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+.deadline-box p { font-size: 11.5px; color: var(--mgray); line-height: 1.55; }
+.deadline-box p strong { color: var(--dgray); }
+
+/* paid track */
+.paid-track {
+  background: var(--burg-light);
+  border: 1.5px solid var(--burgundy);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.paid-track h4 {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--burgundy);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.paid-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.ps-item {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 10px;
+  border-top: 3px solid var(--burgundy);
+}
+.ps-num {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--burgundy);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.ps-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.ps-desc {
+  font-size: 10.5px;
+  color: var(--mgray);
+  line-height: 1.45;
+}
+
+/* delivery chips */
+.delivery-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+.d-chip {
+  background: var(--navy);
+  border-radius: 8px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.d-chip .d-icon { font-size: 18px; margin-bottom: 4px; }
+.d-chip .d-label { font-size: 9.5px; color: var(--white); font-weight: 700; line-height: 1.3; }
+
+/* ── FEEDBACK SECTION ── */
+.feedback-section {
+  background: var(--navy);
+  padding: 36px 48px;
+}
+.feedback-section .section-eyebrow { color: var(--gold); }
+.feedback-section .section-title { color: var(--white); }
+.feedback-section .section-subtitle { color: rgba(255,255,255,0.65); }
+
+.feedback-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.fb-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 16px;
+}
+.fb-card-num {
+  width: 28px;
+  height: 28px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.fb-card h4 {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+.fb-card p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.55;
+}
+
+.feedback-cta {
+  text-align: center;
+}
+.feedback-cta p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+.feedback-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  padding: 14px 36px;
+  border-radius: 30px;
+  letter-spacing: 0.04em;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(201,162,39,0.4);
+}
+.feedback-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(201,162,39,0.5);
+}
+
+/* ── FOOTER ── */
+.doc-footer {
+  background: var(--lgray);
+  padding: 14px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: #999;
+  border-top: 1px solid var(--border);
+}
+.doc-footer strong { color: var(--mgray); }
+
+/* ── PRE-APPROVAL GATE ── */
+.approval-gate {
+  background: #FFF8E1;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.approval-gate-label {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.approval-gate-label::before {
+  content: '⚠';
+  font-size: 13px;
+}
+.approval-gate-question {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+.approval-toggle {
+  display: flex;
+  gap: 10px;
+}
+.approval-btn {
+  padding: 7px 22px;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  background: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Lato', sans-serif;
+}
+.approval-btn.yes { border-color: var(--green); color: var(--green); }
+.approval-btn.yes.active { background: var(--green); color: white; }
+.approval-btn.no { border-color: var(--burgundy); color: var(--burgundy); }
+.approval-btn.no.active { background: var(--burgundy); color: white; }
+
+.approval-alert {
+  display: none;
+  margin-top: 12px;
+  background: var(--burg-light);
+  border-left: 4px solid var(--burgundy);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+}
+.approval-alert.visible { display: block; }
+.approval-alert h4 {
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--burgundy);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.approval-alert p {
+  font-size: 11.5px;
+  color: var(--mgray);
+  line-height: 1.6;
+}
+.approval-alert p strong { color: var(--dgray); }
+
+.approval-confirmed {
+  display: none;
+  margin-top: 10px;
+  background: var(--green-lt);
+  border-left: 4px solid var(--green);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  color: var(--green);
+  font-weight: 700;
+}
+.approval-confirmed.visible { display: block; }
+
+.form-body-gate {
+  display: none;
+}
+.form-body-gate.unlocked {
+  display: block;
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: white; }
+  .doc-wrap { box-shadow: none; }
+  @page { margin: 0.3in; }
+}
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="doc-header">
+    <div class="doc-header-top">
+      <div>
+        <div class="church-name">Community Missionary Baptist Church — DeSoto &amp; Cedar Hill, TX</div>
+        <div class="doc-title">Communications &amp; Design<br><span>Process Review</span></div>
+        <div class="doc-meta">Prepared by: Communications &amp; Marketing Director &nbsp;•&nbsp; March 2026</div>
+      </div>
+      <div class="doc-badge" style="background:#C9A227; color:#3A2000; font-size:11px; padding:8px 14px;">Version 2 — Revised Based on Team Feedback</div>
+    </div>
+  </div>
+
+  <!-- ═══ INTRO ═══ -->
+  <div class="intro-band">
+    <p><strong>Since your initial review, your voices and concerns have been heard — and acted on.</strong> This updated Version 2 reflects changes made directly based on the feedback shared by the team. A full summary of what was shared and what changed is included in the new section below. The proposed intake form has been significantly updated. Please review the changes and let us know if we got it right.</p>
+  </div>
+
+  <!-- ═══ TOC ═══ -->
+  <div class="toc-band">
+    <span class="toc-label">Jump to:</span>
+    <a class="toc-link" href="#section1">① Current Forms</a>
+    <a class="toc-link" href="#section-feedback-summary">② What You Said / What Changed</a>
+    <a class="toc-link" href="#section2">③ Proposed Intake Form</a>
+    <a class="toc-link" href="#section3">④ Proposed Process Flow</a>
+    <a class="toc-link gold" href="#feedback">✏ Give Feedback</a>
+  </div>
+
+  <!-- ═══ SECTION 1 — CURRENT FORMS ═══ -->
+  <div class="section" id="section1">
+    <div class="section-eyebrow">Section 1 of 4</div>
+    <div class="section-title">Current Forms — What We Have Today</div>
+    <div class="section-subtitle">CMBC currently uses four active JotForms across design, registration, announcements, and facility use. Here is what each form captures today and what each one is missing. No judgment — these forms were built to solve real problems. The goal now is to consolidate three of them into one smarter unified intake, while the Facility Use Forms migrate to Planning Center Rooms in a future phase.</div>
+
+    <!-- FORMS 1 & 2 — Side by Side -->
+    <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.1em; color:var(--burgundy); margin-bottom:10px;">Forms Being Consolidated into the New Unified Intake</div>
+    <div class="form-compare" style="margin-bottom:20px;">
+
+      <!-- FORM 1: GRAPHIC DESIGN REQUEST -->
+      <div class="form-card">
+        <div class="form-card-head" style="background: var(--burgundy);">
+          <h3>Graphic Design Request Form</h3>
+          <span class="tag">Current Form 1</span>
+        </div>
+        <div class="form-field-list">
+          <div class="ff-group">
+            <div class="ff-group-label">Submitter Info</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Date Submitted</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Name (First + Last)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Department</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Email Address</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Phone Number</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Event Details</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Event Title</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Event Date</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Event Time</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Event Location</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Color Scheme</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Repeat Event? (Yes / No)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Will there be a cost / ticket sale? (Yes / No)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> If so, how much?</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--burgundy)"></div> Project / Design Ideas</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Design Specs</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Job Type — Facebook Cover (851×315), Facebook Event (1200×628), Website Banner (920×1080), Large Scale Banner, Instagram/Facebook Post (1080×1080), Poster 8.5×11, Poster 11×17</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Date Needed</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Special Images (upload)</div>
+          </div>
+          <div class="ff-missing">⚠ Missing: No distribution channel field — designer does not know where graphic will be used or what size to build. No connection to registration form for paid events.</div>
+        </div>
+      </div>
+
+      <!-- FORM 2: EVENT REGISTRATION -->
+      <div class="form-card">
+        <div class="form-card-head" style="background: var(--dgray);">
+          <h3>Event Registration Form</h3>
+          <span class="tag">Current Form 2</span>
+        </div>
+        <div class="form-field-list">
+          <div class="ff-group">
+            <div class="ff-group-label">Contact Info</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Contact Person (First + Last)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Contact Phone Number</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Contact Email Address</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Event Details — duplicated from Form 1</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Event Name</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Event Location</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Event Date</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--dgray)"></div> Event Start Time / End Time</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Registration Details</div>
+            <div class="ff-item"><div class="ff-dot" style="background:#0E7C86"></div> Date Registration Needed By</div>
+            <div class="ff-item"><div class="ff-dot" style="background:#0E7C86"></div> Registration Deadline Date + Time</div>
+            <div class="ff-item"><div class="ff-dot" style="background:#0E7C86"></div> Post on website? (Yes / No + date)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:#0E7C86"></div> Form fields needed (Name / Address / Phone / Email / # Attending)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:#0E7C86"></div> Will there be a charge? (Yes / No + amount)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:#0E7C86"></div> Anything to add?</div>
+          </div>
+          <div class="ff-missing">⚠ Missing: No connection to the design form. Submitter enters the same event details twice with no link between submissions. Jackie currently builds the form, creates the QR code, and posts the registration link to the website manually.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM 3: SUNDAY ANNOUNCEMENTS REQUEST -->
+    <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.1em; color:var(--burgundy); margin-bottom:10px; margin-top:8px;">Also Being Consolidated — Sunday Announcements</div>
+    <div class="form-compare" style="grid-template-columns: 1fr 1fr; margin-bottom:20px;">
+      <div class="form-card">
+        <div class="form-card-head" style="background: var(--navy);">
+          <h3>Sunday Video Announcements Request Form</h3>
+          <span class="tag">Current Form 3</span>
+        </div>
+        <div class="form-field-list">
+          <div class="ff-group">
+            <div class="ff-group-label">Submitter &amp; Event Info</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Your Name (Submitter)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Name of Event</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Ministry / Department</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Date of Event</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Time Event Starts</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Time Event Ends</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Additional Details Regarding Date or Time</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Where will this event be held?</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Announcement Content</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Brief announcement text (alterations may be made by Media Team)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--navy)"></div> Upload content — images/videos at 1920×1080px</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Submission Rules</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--gold)"></div> Deadline: Wednesday 12:00 PM CST for that Sunday</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--gold)"></div> Event must be pre-approved by Pastor Epps</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--gold)"></div> Media Team has final say on inclusion</div>
+          </div>
+          <div class="ff-missing">⚠ Missing: Completely separate from the design form — a ministry submitting an event graphic AND a video announcement fills out two separate forms with duplicate event details. No connection between the two.</div>
+        </div>
+      </div>
+
+      <div style="background:var(--burg-light); border-radius:10px; padding:16px 18px; border:1.5px solid var(--burg-mid); display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-size:11px; font-weight:900; color:var(--burgundy); margin-bottom:8px;">Why Form 3 Is Being Consolidated</div>
+        <div style="font-size:11.5px; color:var(--dgray); line-height:1.7;">The Sunday Announcements form captures almost identical event details as Forms 1 and 2 — name, date, time, location, ministry. A ministry planning an event with a graphic, registration, AND a video announcement currently fills out all three forms separately.<br><br>Under the proposed system, a single submission handles all three. The <strong>Video / Sunday Announcement Only</strong> request type handles standalone announcements, while event submissions include an optional <strong>video announcement checkbox</strong> — one submission, routes to all appropriate parties automatically.</div>
+      </div>
+    </div>
+
+    <!-- FORMS 4A & 4B: FACILITY USE — OUT OF SCOPE -->
+    <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.1em; color:var(--mgray); margin-bottom:10px; margin-top:8px;">Out of Current Scope — Facilities Management (Future Phase)</div>
+    <div class="form-compare" style="margin-bottom:16px;">
+
+      <!-- FORM 4A: DESOTO -->
+      <div class="form-card" style="opacity:0.85;">
+        <div class="form-card-head" style="background: var(--mgray);">
+          <h3>Facility Use Form — DeSoto Campus</h3>
+          <span class="tag">Current Form 4A</span>
+        </div>
+        <div class="form-field-list">
+          <div class="ff-group">
+            <div class="ff-group-label">Section I — Event Info</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Ministry / Entity</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Event Name</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Has this event been approved? (Yes / No / N/A)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Date, Start Time, End Time</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Recurring? Frequency?</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Contact Person, Phone, Email</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Section II — Room Requests</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Sanctuary, A100, Gymnasium, Kitchen (A101), Dining Area (A300), Assimilation, Teen Room, Music Room, Front/Rear Parking Lot</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Section III — Setup</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Tables (60' Round / 6ft Rectangle), Chairs, Configuration Notes</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Section IV — Media &amp; Outbound Links</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> A/V Equipment, Microphones, CD/DVD/PowerPoint/MP3/Internet</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Livestream? (YouTube / Facebook / Website)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Zoom Support?</div>
+            <div class="ff-item" style="background:rgba(201,162,39,0.12); border-radius:4px; padding:4px 6px;"><div class="ff-dot" style="background:var(--gold)"></div> <strong>Marketing Support Requested?</strong> → currently links to old Graphic Request Form</div>
+            <div class="ff-item" style="background:rgba(201,162,39,0.12); border-radius:4px; padding:4px 6px;"><div class="ff-dot" style="background:var(--gold)"></div> <strong>Registration Required?</strong> → currently links to old Registration Form</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM 4B: CEDAR HILL -->
+      <div class="form-card" style="opacity:0.85;">
+        <div class="form-card-head" style="background: var(--mgray);">
+          <h3>Facility Use Form — Cedar Hill Campus</h3>
+          <span class="tag">Current Form 4B</span>
+        </div>
+        <div class="form-field-list">
+          <div class="ff-group">
+            <div class="ff-group-label">Section I — Event Info</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Ministry / Entity</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Event Name</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Has this event been approved? (Yes / No / N/A)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Date, Start Time, End Time</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Recurring? Frequency?</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Contact Person, Phone, Email</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Section II — Room Requests</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Sanctuary, Cafe, Kitchen, Assimilation, Gymnasium, Music Room, Library, W400, Classrooms (E100–E107), Rear Parking Lot</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Section III — Setup</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Tables (60' Round / 6ft Rectangle), Chairs, Configuration Notes</div>
+          </div>
+          <div class="ff-group">
+            <div class="ff-group-label">Section IV — Media &amp; Outbound Links</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> A/V Equipment, Microphones, CD/DVD/PowerPoint/MP3/Internet</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Livestream? (YouTube / Facebook / Website)</div>
+            <div class="ff-item"><div class="ff-dot" style="background:var(--mgray)"></div> Zoom Support?</div>
+            <div class="ff-item" style="background:rgba(201,162,39,0.12); border-radius:4px; padding:4px 6px;"><div class="ff-dot" style="background:var(--gold)"></div> <strong>Marketing Support Requested?</strong> → currently links to old Graphic Request Form</div>
+            <div class="ff-item" style="background:rgba(201,162,39,0.12); border-radius:4px; padding:4px 6px;"><div class="ff-dot" style="background:var(--gold)"></div> <strong>Registration Required?</strong> → currently links to old Registration Form</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACILITY USE CALLOUT -->
+    <div style="background:var(--lgray); border:1.5px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:10px;">
+      <div style="font-size:11px; font-weight:900; color:var(--mgray); margin-bottom:6px;">📋 Why the Facility Use Forms Are Out of Current Scope</div>
+      <div style="font-size:11.5px; color:var(--dgray); line-height:1.7;">The Facility Use Forms manage physical space reservations — rooms, tables, chairs, A/V setup, and parking. That is an <strong>operations and facilities management function</strong>, not a communications or design function. They will remain in JotForm as-is for now and migrate to <strong>Planning Center Rooms</strong> when that module is activated in a future phase.<br><br>
+      <strong>One immediate action needed:</strong> Both forms currently contain two outbound links — <em>"Marketing Support Requested"</em> and <em>"Registration Required"</em> — that point to the old Graphic Request and Registration forms. Once the new unified intake form goes live, those two links will be updated to point to the new system. That is a two-minute edit on each form.</div>
+    </div>
+
+    <!-- CORE ISSUE CALLOUT -->
+    <div style="background:var(--navy-light); border-left:4px solid var(--navy); border-radius:0 8px 8px 0; padding:12px 16px; font-size:12px; color:var(--navy); line-height:1.6;">
+      <strong>The core issue with three separate submission forms:</strong> For any event needing a graphic, registration, and a Sunday video announcement, a ministry assistant fills out the same event details three separate times with no connection between submissions. Three email chains. Three tracking paths. No single place to see the full picture of one event. The proposed unified intake eliminates all of that in one submission.
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2 — FEEDBACK SUMMARY ═══ -->
+  <div class="section" id="section-feedback-summary">
+    <div class="section-eyebrow">Section 2 of 4</div>
+    <div class="section-title">What You Said — What Changed</div>
+    <div class="section-subtitle">Your feedback from the initial review was carefully reviewed, grouped by theme, and used to drive every update in this version. Nothing was ignored. The table below shows exactly what was shared and what action was taken.</div>
+
+    <div style="background:#FFF8F9; border:2px solid var(--burgundy); border-radius:10px; padding:14px 18px; margin-bottom:20px;">
+      <div style="font-size:11px; font-weight:900; color:var(--burgundy); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.08em;">Thank You — Your Input Built This</div>
+      <div style="font-size:12px; color:var(--dgray); line-height:1.7;">The team that reviewed Version 1 represented every part of this process — from the people who submit requests, to the people who produce content, to the people who manage the financial side of events. That breadth of perspective made this a stronger document. Every concern raised is addressed below. Every update in Version 2 traces back to something you shared.</div>
+    </div>
+
+    <!-- TWO COLUMN FEEDBACK TABLE -->
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px;">
+        <thead>
+          <tr>
+            <th style="padding:10px 14px; text-align:left; background:var(--burgundy); color:white; font-weight:900; width:48%;">What You Said</th>
+            <th style="padding:10px 14px; text-align:left; background:var(--navy); color:white; font-weight:900; width:52%;">What Changed in Version 2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:var(--burg-light);">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Turnaround time from submission to first draft was unclear</strong> — the team did not know what to expect after submitting</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;">Standard turnaround is now stated directly on the form — <strong>2 business days to first draft.</strong> Requests submitted after Tuesday EOD are flagged as at-risk for Sunday delivery.</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>The Thursday Noon deadline was not prominent enough</strong> — it was easy to miss in the original document</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;">Thursday at Noon deadline is now visible <strong>directly on the Date Needed By field</strong> inside the form — not just in the workflow document.</td>
+          </tr>
+          <tr style="background:var(--burg-light);">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Submitters needed an automatic confirmation copy</strong> — currently only an on-screen thank you appears after submission</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Auto-confirmation email</strong> to submitter is now built into the ClickUp auto-handled section — every submitter receives a copy of their submission on the same form for their records.</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Duplicate data entry across two forms</strong> was the biggest pain point — the same event details entered twice with no connection between forms</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>One unified form replaces all three submission forms.</strong> Event details entered once, routed automatically to the designer, Business Manager, and Media Team based on request type.</td>
+          </tr>
+          <tr style="background:var(--burg-light);">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>The Sunday Video Announcement form was separate</strong> with its own fields and submission process — a third form to fill out for event-related announcements</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;">Video Announcement is now a <strong>dedicated request type</strong> inside the unified form. Event submissions can also include an optional video announcement checkbox — one submission covers both needs.</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Multi-day events had no structured fields</strong> — there was no clean way to communicate different dates and times across multiple days</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Event Duration selector added</strong> — Single Day, 2-Day, 3-Day, or Multi-Day. Each selection reveals the correct number of date and combined start/end time rows. Designer sees a complete, labeled schedule at a glance.</td>
+          </tr>
+          <tr style="background:var(--burg-light);">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Designer and requestor were sometimes not aligned on the vision</strong> — descriptions were interpreted differently, leading to revision rounds that could have been avoided</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Design inspiration upload</strong> added to the form — submitters can upload reference images, previous designs, or visual samples to help the designer understand the vision before starting. ClickUp proofing tool enables direct on-graphic annotation for revisions.</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Graphics created outside the official process</strong> were sometimes submitted without a review step — brand consistency was not guaranteed</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Designed In-House request type added</strong> — any graphic created outside the official queue must be submitted for Communications Director brand review before it goes anywhere public. Upload is mandatory — form cannot be submitted without the graphic attached.</td>
+          </tr>
+          <tr style="background:var(--burg-light);">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>The distribution channels were all routed through the media team</strong> — email, print, and text blast coordination added to their plate alongside production responsibilities</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Distribution is now split into two clearly labeled groups.</strong> Media Team owns Sunday announcements and social media. Comms Director owns email, text, print, and website. The media team can focus exclusively on production and broadcast.</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>A training session will be needed</strong> before the new system goes live — the team noted this proactively</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Training is built into the implementation timeline</strong> — Phase 2 includes a dedicated 45-minute ClickUp onboarding session for all ministry assistants and liaisons before full rollout begins.</td>
+          </tr>
+          <tr style="background:var(--burg-light);">
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>A URL could not be submitted with the current forms</strong> — no way to share a reference link alongside a request</td>
+            <td style="padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top;"><strong>Additional Details field now accepts links.</strong> The placeholder text prompts submitters to include a URL to a reference image, shared folder, or existing event page — visible right inside the field.</td>
+          </tr>
+          <tr style="background:white;">
+            <td style="padding:10px 14px; vertical-align:top;"><strong>Event location was a free text field</strong> — inconsistent entries made it difficult to coordinate room setup and facility requests</td>
+            <td style="padding:10px 14px; vertical-align:top;"><strong>Event Location is now a structured two-column checkbox layout</strong> — Cedar Hill campus rooms on the left, DeSoto campus rooms on the right. Classroom, Other, and Off-Site options reveal a free-type field inline when selected.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--navy-light); border-radius:8px; padding:12px 16px; margin-top:16px; font-size:11.5px; color:var(--navy); line-height:1.65;">
+      <strong>One item still in progress:</strong> The Facility Use Forms (DeSoto and Cedar Hill campuses) were identified as separate from the design and communications process. They will remain in JotForm for now and migrate to Planning Center Rooms when that module is activated. The two outbound references on those forms — Marketing Support and Registration — will be updated to point to the new unified intake form once it goes live.
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2 — PROPOSED FORM ═══ -->
+  <div class="section" id="section2">
+    <div class="section-eyebrow">Section 3 of 4</div>
+    <div class="section-title">Proposed New Unified Intake Form</div>
+    <div class="section-subtitle">One form replaces all existing forms. The first question determines which fields appear — routing each request automatically to the right person without manual forwarding, email chains, or guesswork. The routing table below shows exactly where each request type goes before you interact with the form.</div>
+
+    <!-- ROUTING TABLE -->
+    <div style="margin-bottom:28px;">
+      <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.1em; color:var(--burgundy); margin-bottom:12px;">Request Type Routing — At a Glance</div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:12px;">
+          <thead>
+            <tr style="background:var(--burgundy); color:white;">
+              <th style="padding:10px 14px; text-align:left; font-weight:900; border-radius:0;">Request Type</th>
+              <th style="padding:10px 14px; text-align:center; font-weight:900;">Designer</th>
+              <th style="padding:10px 14px; text-align:center; font-weight:900;">Comms Director</th>
+              <th style="padding:10px 14px; text-align:center; font-weight:900;">Business Manager</th>
+              <th style="padding:10px 14px; text-align:center; font-weight:900;">Media Team</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:var(--burg-light);">
+              <td style="padding:10px 14px; font-weight:700; border-bottom:1px solid var(--border);">New Design / Graphics Only</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Primary</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Final check</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#10060;</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Receives file</td>
+            </tr>
+            <tr style="background:white;">
+              <td style="padding:10px 14px; font-weight:700; border-bottom:1px solid var(--border);">Event with Design</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Primary</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Final check</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; If payment required</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Receives file</td>
+            </tr>
+            <tr style="background:var(--burg-light);">
+              <td style="padding:10px 14px; font-weight:700; border-bottom:1px solid var(--border);">Designed In-House</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#10060;</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; Brand review gate</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; If registration needed</td>
+              <td style="padding:10px 14px; text-align:center; border-bottom:1px solid var(--border);">&#9989; After CD approval</td>
+            </tr>
+            <tr style="background:white;">
+              <td style="padding:10px 14px; font-weight:700;">Video Announcement Only</td>
+              <td style="padding:10px 14px; text-align:center;">&#10060;</td>
+              <td style="padding:10px 14px; text-align:center;">&#10060;</td>
+              <td style="padding:10px 14px; text-align:center;">&#10060;</td>
+              <td style="padding:10px 14px; text-align:center;">&#9989; Primary</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:6px;">All requests require Leadership Approval confirmation for events. Graphic upload is mandatory for Internally Designed submissions — form cannot be submitted without it.</div>
+    </div>
+
+    <!-- LEGEND -->
+    <div style="margin-bottom:14px;">
+      <div class="legend" style="border-radius:8px; margin-bottom:0;">
+        <span class="legend-item"><span class="legend-dot" style="background:var(--burgundy)"></span> Ministry Assistant / Liaison — routes to Designer</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span> Distribution — routes to Comms Director</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#0E7C86"></span> Registration / Payment — routes to Business Manager</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#708090"></span> Auto-handled by ClickUp</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#C45E00"></span> Comms Director Only</span>
+      </div>
+    </div>
+
+    <div class="proposed-form">
+      <div class="pf-header">
+        <div>
+          <h3>CMBC Design &amp; Communications Request</h3>
+          <p>Submitted via ClickUp — fields shown are based on request type selected below</p>
+        </div>
+      </div>
+
+      <div class="pf-body">
+
+        <!-- STEP 0 — REQUEST TYPE -->
+        <div class="pf-section">
+          <div class="pf-section-label" style="background:#1F3864; color:var(--white); display:block;">① What type of request is this? *</div>
+          <div class="pf-field field-navy" style="margin-top:8px;">
+            <label>Select one — this determines which fields appear below</label>
+            <div class="checkbox-group">
+              <div class="cb-item req-type-btn" onclick="setRequestType('design')">
+                <div class="cb-box" id="rb-design"></div>
+                <div><strong>New Design / Graphics Only</strong><br><span style="font-size:10px;color:var(--mgray);">I need a graphic created — no event registration, no video announcement &nbsp;e.g. social media graphic, ministry flier, announcement slide, reusable Canva template</span></div>
+              </div>
+              <div class="cb-item req-type-btn" onclick="setRequestType('event')">
+                <div class="cb-box" id="rb-event"></div>
+                <div><strong>Event with Design</strong><br><span style="font-size:10px;color:var(--mgray);">I have an event that needs a graphic created — with optional registration and/or Sunday video announcement</span></div>
+              </div>
+              <div class="cb-item req-type-btn" onclick="setRequestType('internal')">
+                <div class="cb-box" id="rb-internal"></div>
+                <div><strong>Designed In-House — Submit for CD Approval</strong><br><span style="font-size:10px;color:var(--mgray);">Graphic Designed In-House — requires Communications Director brand review before public distribution</span></div>
+              </div>
+              <div class="cb-item req-type-btn" onclick="setRequestType('video')">
+                <div class="cb-box" id="rb-video"></div>
+                <div><strong>Video / Sunday Announcement Only</strong><br><span style="font-size:10px;color:var(--mgray);">No design request needed — submit your announcement details and the Media Team will handle all production and presentation for the Sunday worship service reel</span></div>
+              </div>
+            </div>
+            <span class="who-badge">Determines all fields and routing below</span>
+          </div>
+        </div>
+
+        <hr class="pf-divider">
+
+        <!-- STEP 1 — SUBMITTER INFO (always shown) -->
+        <div class="pf-section">
+          <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);">② Submitter Information</div>
+          <div class="pf-grid">
+            <div class="pf-field field-burg">
+              <label for="sub-name">Your Name *</label>
+              <input id="sub-name" type="text" placeholder="First + Last" style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box;">
+              <span class="who-badge">Ministry Assistant</span>
+            </div>
+            <div class="pf-field field-burg">
+              <label>Email Address *</label>
+              <div class="input-mock" style="color:var(--navy); font-style:normal; font-size:10.5px; background:#EEF2F8;">&#128274; Auto-populated from ClickUp profile &nbsp;— e.g. info@communitymbc.org</div>
+              <span class="who-badge" style="background:#708090;">ClickUp Profile — read only</span>
+            </div>
+            <div class="pf-field field-burg">
+              <label for="sub-phone">Phone Number *</label>
+              <input id="sub-phone" type="tel" placeholder="(000) 000-0000" style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box;">
+              <span class="who-badge">Ministry Assistant</span>
+            </div>
+            <div class="pf-field field-burg">
+              <label for="sub-ministry">Ministry *</label>
+              <select id="sub-ministry" style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box; cursor:pointer;">
+                <option value="">— Select your ministry —</option>
+                <option>Children's Ministry</option>
+                <option>Community Outreach</option>
+                <option>Congregational Care</option>
+                <option>Foreign Missions</option>
+                <option>Health &amp; Fitness</option>
+                <option>Men's Ministry</option>
+                <option>Music</option>
+                <option>Performing Arts</option>
+                <option>Seasoned Saints</option>
+                <option>Ushers</option>
+                <option>Women's Ministry</option>
+                <option>Young Adults</option>
+                <option>Youth Ministry</option>
+              </select>
+              <span class="who-badge">Ministry Assistant</span>
+            </div>
+          </div>
+        </div>
+
+        <hr class="pf-divider">
+
+        <!-- SECTION A — NEW DESIGN / GRAPHICS ONLY -->
+        <div class="conditional-section" id="sec-design" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);">③ Project Details</div>
+            <div class="pf-grid">
+              <div class="pf-field field-burg">
+                <label>Project / Design Title *</label>
+                <div class="input-mock">What is this graphic for?</div>
+                <span class="who-badge">Ministry Assistant</span>
+              </div>
+              <div class="pf-field field-burg" style="grid-column:span 2;">
+                <label for="design-graphic-details">Graphic Details &amp; Notes *</label>
+                <textarea id="design-graphic-details" rows="4" placeholder="Provide all final text for the graphic, along with any design preferences, inspiration, or special requests." style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box; resize:vertical;"></textarea>
+                <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:3px;">Include final graphic text, color preferences, style references, or anything specific you want the designer to know.</div>
+                <span class="who-badge">Ministry Assistant → Designer</span>
+              </div>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- SECTION B — EVENT WITH DESIGN -->
+        <div class="conditional-section" id="sec-event" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);">③ Event Details</div>
+
+            <!-- FREE / PAID TOGGLE — top of section -->
+            <div class="pf-field field-green" style="margin-bottom:14px; background:#F0FAF5; border-radius:8px; padding:12px 14px; border:1.5px solid #0E7C86;">
+              <label style="font-size:12px; font-weight:900; color:#0E7C86;">Is this a free or paid event? *</label>
+              <div class="checkbox-group" style="margin-top:6px;">
+                <div class="cb-item" onclick="togglePayment(false)"><div class="cb-box checked" id="cb-nopay"></div> <strong>Free Event</strong> &nbsp;<span style="font-size:10px; color:var(--mgray);">— no registration fee or ticket required</span></div>
+                <div class="cb-item" onclick="togglePayment(true)"><div class="cb-box" id="cb-pay"></div> <strong>Paid Event</strong> &nbsp;<span style="font-size:10px; color:var(--mgray);">— requires ticket purchase or registration fee (Business Manager will be notified)</span></div>
+              </div>
+            </div>
+
+            <!-- LEADERSHIP APPROVAL GATE -->
+            <div class="approval-gate" style="margin-bottom:14px;">
+              <div class="approval-gate-label">Leadership Approval Required</div>
+              <div class="approval-gate-question">Has this event been approved by your Ministry Leader or Executive Leadership — including the confirmed date, time, and location — and are you authorized to proceed with design and marketing?</div>
+              <div class="approval-toggle">
+                <button class="approval-btn yes" onclick="handleApproval('event', true)">&#10003; &nbsp;Yes — Approval is confirmed</button>
+                <button class="approval-btn no" onclick="handleApproval('event', false)">&#10007; &nbsp;No — Not yet approved</button>
+              </div>
+              <div class="approval-alert" id="approvalAlertEvent">
+                <h4>&#9888; Request Cannot Proceed Yet</h4>
+                <p>Please ensure this event has been approved by your <strong>Ministry Leader or Executive Leadership</strong> — including the confirmed date, time, and location — before requesting design or marketing work. Once approval is in place, return to this form.<br><br><strong>By submitting, you confirm that appropriate approval has been obtained and that you are personally accountable for that confirmation.</strong></p>
+              </div>
+              <div class="approval-confirmed" id="approvalConfirmedEvent">&#10003; &nbsp;Approval confirmed — event fields are now unlocked.</div>
+            </div>
+
+            <div id="eventFieldsGate">
+              <div class="pf-grid">
+                <div class="pf-field field-burg">
+                  <label>Event Title *</label>
+                  <div class="input-mock">Name of event</div>
+                  <span class="who-badge">Ministry Assistant</span>
+                </div>
+                <div class="pf-field field-burg">
+                  <label>Event Duration *</label>
+                  <div class="checkbox-group" style="margin-top:4px;">
+                    <div class="cb-item" onclick="setDuration('single')"><div class="cb-box checked" id="dur-single"></div> Single Day</div>
+                    <div class="cb-item" onclick="setDuration('two')"><div class="cb-box" id="dur-two"></div> 2-Day Event</div>
+                    <div class="cb-item" onclick="setDuration('three')"><div class="cb-box" id="dur-three"></div> 3-Day Event</div>
+                    <div class="cb-item" onclick="setDuration('multi')"><div class="cb-box" id="dur-multi"></div> Multi-Day / Other</div>
+                  </div>
+                  <span class="who-badge">Ministry Assistant</span>
+                </div>
+              </div>
+
+              <!-- DAY ROWS -->
+              <div style="margin-top:8px;">
+                <!-- DAY 1 always shown — no label for single day -->
+                <div style="background:var(--burg-light); border-radius:6px; padding:8px 10px; margin-bottom:6px; border-left:3px solid var(--burgundy);">
+                  <div class="pf-grid">
+                    <div class="pf-field field-burg" style="margin:0;"><label>Date *</label><div class="input-mock">MM / DD / YYYY</div></div>
+                    <div class="pf-field field-burg" style="margin:0;"><label>Start Time — End Time *</label><div class="input-mock">00:00 AM — 00:00 PM</div></div>
+                  </div>
+                </div>
+                <!-- DAY 2 appears for 2-Day and 3-Day -->
+                <div id="day2-row" style="display:none; background:var(--burg-light); border-radius:6px; padding:8px 10px; margin-bottom:6px; border-left:3px solid var(--burgundy);">
+                  <div style="font-size:9.5px; font-weight:900; color:var(--burg-mid); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;">Event Day 2</div>
+                  <div class="pf-grid">
+                    <div class="pf-field field-burg" style="margin:0;"><label>Date *</label><div class="input-mock">MM / DD / YYYY</div></div>
+                    <div class="pf-field field-burg" style="margin:0;"><label>Start Time — End Time *</label><div class="input-mock">00:00 AM — 00:00 PM</div></div>
+                  </div>
+                </div>
+                <!-- DAY 3 appears for 3-Day only -->
+                <div id="day3-row" style="display:none; background:var(--burg-light); border-radius:6px; padding:8px 10px; margin-bottom:6px; border-left:3px solid var(--burgundy);">
+                  <div style="font-size:9.5px; font-weight:900; color:var(--burg-mid); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:6px;">Event Day 3</div>
+                  <div class="pf-grid">
+                    <div class="pf-field field-burg" style="margin:0;"><label>Date *</label><div class="input-mock">MM / DD / YYYY</div></div>
+                    <div class="pf-field field-burg" style="margin:0;"><label>Start Time — End Time *</label><div class="input-mock">00:00 AM — 00:00 PM</div></div>
+                  </div>
+                </div>
+                <!-- MULTI-DAY NOTES always visible -->
+                <div class="pf-field field-burg" style="margin-top:4px;">
+                  <label>Additional Dates, Times &amp; Special Notes</label>
+                  <div class="input-mock" style="height:32px;">Any additional dates, different start times per day, or special scheduling details the designer needs to know</div>
+                  <span class="who-badge">Ministry Assistant → Designer</span>
+                </div>
+              </div>
+
+              <div class="pf-grid">
+                <div class="pf-field field-burg" style="grid-column:span 2;">
+                  <label>Event Location *</label>
+                  <!-- TWO COLUMN CAMPUS LAYOUT -->
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+                    <!-- CEDAR HILL -->
+                    <div style="background:var(--burg-light); border-radius:8px; padding:10px 12px; border:1px solid var(--burg-mid);">
+                      <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.07em; color:var(--burgundy); margin-bottom:8px;">Cedar Hill Campus</div>
+                      <div class="cb-item" onclick="toggleCB(this)"><div class="cb-box"></div> Sanctuary</div>
+                      <div class="cb-item" onclick="toggleCB(this)"><div class="cb-box"></div> Gymnasium</div>
+                      <div class="cb-item" onclick="toggleLocationFree('ch-classroom')"><div class="cb-box" id="cb-ch-classroom"></div> Classroom &nbsp;<span style="font-size:9.5px; color:var(--mgray);">— specify</span></div>
+                      <div id="ch-classroom" style="display:none; margin:4px 0 4px 22px;">
+                        <input type="text" placeholder="Which classroom?" onclick="event.stopPropagation()" style="width:100%; padding:5px 8px; border:1px solid var(--burg-mid); border-radius:4px; font-size:11px; font-family:inherit; box-sizing:border-box;">
+                      </div>
+                      <div class="cb-item" onclick="toggleLocationFree('ch-other')"><div class="cb-box" id="cb-ch-other"></div> Other &nbsp;<span style="font-size:9.5px; color:var(--mgray);">— specify</span></div>
+                      <div id="ch-other" style="display:none; margin:4px 0 4px 22px;">
+                        <input type="text" placeholder="Specify location" onclick="event.stopPropagation()" style="width:100%; padding:5px 8px; border:1px solid var(--burg-mid); border-radius:4px; font-size:11px; font-family:inherit; box-sizing:border-box;">
+                      </div>
+                    </div>
+                    <!-- DESOTO -->
+                    <div style="background:var(--burg-light); border-radius:8px; padding:10px 12px; border:1px solid var(--burg-mid);">
+                      <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.07em; color:var(--burgundy); margin-bottom:8px;">DeSoto Campus</div>
+                      <div class="cb-item" onclick="toggleCB(this)"><div class="cb-box"></div> Sanctuary</div>
+                      <div class="cb-item" onclick="toggleCB(this)"><div class="cb-box"></div> Gymnasium</div>
+                      <div class="cb-item" onclick="toggleCB(this)"><div class="cb-box"></div> A100</div>
+                      <div class="cb-item" onclick="toggleCB(this)"><div class="cb-box"></div> Kitchen Area (A101)</div>
+                      <div class="cb-item" onclick="toggleLocationFree('ds-other')"><div class="cb-box" id="cb-ds-other"></div> Other &nbsp;<span style="font-size:9.5px; color:var(--mgray);">— specify</span></div>
+                      <div id="ds-other" style="display:none; margin:4px 0 4px 22px;">
+                        <input type="text" placeholder="Specify location" onclick="event.stopPropagation()" style="width:100%; padding:5px 8px; border:1px solid var(--burg-mid); border-radius:4px; font-size:11px; font-family:inherit; box-sizing:border-box;">
+                      </div>
+                    </div>
+                  </div>
+                  <!-- OFF-SITE — full width row below -->
+                  <div style="margin-top:10px; background:var(--lgray); border-radius:8px; padding:10px 12px; border:1px solid var(--border); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <div class="cb-item" onclick="toggleLocationFree('offsite')" style="margin:0; flex-shrink:0;"><div class="cb-box" id="cb-offsite"></div> <strong>External / Off-Site Venue</strong></div>
+                    <div id="offsite" style="display:none; flex:1; min-width:200px;">
+                      <input type="text" placeholder="Venue name and address" onclick="event.stopPropagation()" style="width:100%; padding:5px 8px; border:1px solid var(--border); border-radius:4px; font-size:11px; font-family:inherit; box-sizing:border-box;">
+                    </div>
+                  </div>
+                  <span class="who-badge" style="margin-top:8px; display:inline-block;">Ministry Assistant</span>
+                </div>
+                <div class="pf-field field-burg" style="grid-column:span 2;">
+                  <label for="event-graphic-details">Graphic Details &amp; Notes *</label>
+                  <textarea id="event-graphic-details" rows="4" placeholder="Provide all final text for the graphic, along with any design preferences, inspiration, or special requests." style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box; resize:vertical;"></textarea>
+                  <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:3px;">The designer will have full visibility into all submitted fields including event details and pricing. No need to repeat that information here — use this field for final graphic text, color preferences, style references, or anything specific you want the designer to know.</div>
+                  <span class="who-badge">Ministry Assistant → Designer</span>
+                </div>
+              </div>
+
+              <!-- PAID FIELDS -->
+              <div id="paid-fields" style="display:none; margin-top:8px;">
+                <!-- BUSINESS MANAGER CALLOUT -->
+                <div style="background:#E0F4F5; border:2px solid #0E7C86; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+                  <div style="font-size:11px; font-weight:900; color:#0E7C86; margin-bottom:6px;">&#128203; &nbsp;A Note to the Business Manager</div>
+                  <div style="font-size:11.5px; color:var(--dgray); line-height:1.65;">Currently, building paid event registration forms and generating QR codes falls on your desk alongside your core accounting and financial oversight responsibilities. This proposed process removes that burden entirely.<br><br>Under the new system, the <strong>Communications team configures the pre-built JotForm template</strong> — updating only the category names, prices, and event name, which takes approximately three minutes. You receive an <strong>automatic notification with a preview of the form</strong>, confirm the pricing is authorized, and activate payment with <strong>one click</strong>. The registration link and QR code are generated automatically at that moment.<br><br><strong>Your role becomes financial approval only.</strong> We want to know if this works for you from an accounting standpoint, and whether there is anything about the current process we need to preserve.</div>
+                </div>
+                <div class="pf-grid">
+                  <div class="pf-field field-green">
+                    <label>Category 1 Name + Price</label>
+                    <div class="input-mock">e.g. Adults — $25</div>
+                    <span class="who-badge" style="background:#0E7C86;">Business Manager reviews</span>
+                  </div>
+                  <div class="pf-field field-green">
+                    <label>Category 2 Name + Price</label>
+                    <div class="input-mock">e.g. Teens — $10</div>
+                    <span class="who-badge" style="background:#0E7C86;">Business Manager reviews</span>
+                  </div>
+                  <div class="pf-field field-green">
+                    <label>Category 3 Name + Price</label>
+                    <div class="input-mock">e.g. Children — Free</div>
+                    <span class="who-badge" style="background:#0E7C86;">Business Manager reviews</span>
+                  </div>
+                  <div class="pf-field field-green">
+                    <label>Registration Open Date</label>
+                    <div class="input-mock">MM / DD / YYYY</div>
+                    <span class="who-badge" style="background:#0E7C86;">Business Manager reviews</span>
+                  </div>
+                  <div class="pf-field field-green">
+                    <label>Registration Deadline</label>
+                    <div class="input-mock">MM / DD / YYYY</div>
+                    <span class="who-badge" style="background:#0E7C86;">Business Manager reviews</span>
+                  </div>
+                  <div class="pf-field field-green">
+                    <label>Expected Attendance / Capacity</label>
+                    <div class="input-mock">Optional — for space-limited events</div>
+                    <span class="who-badge" style="background:#0E7C86;">Business Manager reviews</span>
+                  </div>
+                </div>
+                <div style="font-size:10.5px; color:var(--mgray); font-style:italic; margin-top:10px; padding:8px 12px; background:#F8FAFA; border-radius:6px; border-left:3px solid #0E7C86;">
+                  📄 &nbsp;A PDF summary of each submission can be automatically generated in JotForm and emailed directly to the designer — no additional setup required.
+                </div>
+              </div>
+
+              <!-- VIDEO ANNOUNCEMENT OPTION -->
+              <div class="pf-field field-burg" style="margin-top:10px;">
+                <label>Does this event also need a Sunday Video Announcement?</label>
+                <div class="checkbox-group" style="margin-top:4px;">
+                  <div class="cb-item" onclick="toggleVideoAnnouncement(true)"><div class="cb-box" id="cb-vidyes"></div> Yes — include in Sunday worship announcement reel</div>
+                  <div class="cb-item" onclick="toggleVideoAnnouncement(false)"><div class="cb-box checked" id="cb-vidno"></div> No — graphic distribution only</div>
+                </div>
+              </div>
+              <div id="video-announcement-fields" style="display:none; margin-top:8px;">
+                <div class="pf-field field-burg">
+                  <label for="vid-event-script">Brief Announcement Script / Message *</label>
+                  <textarea id="vid-event-script" rows="4" placeholder="Type out your brief announcement exactly as you would like it read or presented — alterations may be made by the Media Team for time and content" style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box; resize:vertical;"></textarea>
+                  <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:3px;">All Sunday announcement submissions must be received by Wednesday at 12:00 PM CST. Submissions after this time will be held for the following week. The Media Team has final say on inclusion.</div>
+                  <span class="who-badge">Routes to Media Team</span>
+                </div>
+                <div class="pf-field field-burg" style="margin-top:8px;">
+                  <label>Upload Announcement Content</label>
+                  <div style="background:rgba(107,30,46,0.06); border:1.5px dashed var(--burg-mid); border-radius:6px; padding:10px; text-align:center;">
+                    <div style="font-size:11px; color:var(--burg-mid); font-weight:700;">Drop files here or Browse to upload</div>
+                    <div style="font-size:10px; color:var(--mgray); margin-top:2px;">Please use 1920×1080px for images and videos</div>
+                  </div>
+                  <span class="who-badge">Routes to Media Team</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- SECTION C — INTERNALLY DESIGNED -->
+        <div class="conditional-section" id="sec-internal" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:#C45E00; color:white;">③ Designed In-House — Submit for CD Approval</div>
+            <div style="background:#FDF0E6; border:2px solid #C45E00; border-radius:10px; padding:14px 16px; margin:10px 0 14px;">
+              <div style="font-size:11px; font-weight:900; color:#C45E00; margin-bottom:6px;">&#128274; &nbsp;Upload Required — Form Cannot Be Submitted Without a Graphic</div>
+              <div style="font-size:11.5px; color:var(--dgray); line-height:1.65;">All internally designed graphics must be reviewed and approved by the <strong>Communications Director</strong> before being distributed publicly, uploaded to social media, or included in any Sunday presentation. Please upload your graphic below to begin the review process.<br><br>Your submission will be reviewed promptly. You will be notified of approval or any requested revisions.</div>
+            </div>
+            <div class="pf-grid">
+              <div class="pf-field field-gray" style="border-left-color:var(--dgray); background:white;">
+                <label>Event or Project Title *</label>
+                <div class="input-mock">What is this graphic for?</div>
+                <span class="who-badge" style="background:var(--dgray);">Comms Director reviews</span>
+              </div>
+              <div class="pf-field field-gray" style="border-left-color:var(--dgray); background:white;">
+                <label>Event Date (if applicable)</label>
+                <div class="input-mock">MM / DD / YYYY</div>
+                <span class="who-badge" style="background:var(--dgray);">Comms Director reviews</span>
+              </div>
+              <div class="pf-field field-gray" style="grid-column:span 2; border-left-color:var(--dgray); background:white;">
+                <label>Upload Your Graphic * &nbsp;<span style="font-weight:400; font-size:9.5px; color:var(--mgray);">— Required. Form cannot be submitted without this file.</span></label>
+                <div style="background:rgba(58,58,58,0.06); border:2px dashed var(--dgray); border-radius:6px; padding:16px; text-align:center;">
+                  <div style="font-size:13px; margin-bottom:4px;">&#128206;</div>
+                  <div style="font-size:11px; color:var(--dgray); font-weight:700;">Drop your graphic here or Browse to upload</div>
+                  <div style="font-size:10px; color:var(--mgray); margin-top:3px;">Accepts JPG, PNG, PDF — file required before submission</div>
+                </div>
+                <span class="who-badge" style="background:#C45E00;">Comms Director Only</span>
+              </div>
+              <div class="pf-field field-gray" style="grid-column:span 2; border-left-color:var(--dgray); background:white;">
+                <label>Additional Notes for CD Review</label>
+                <div class="input-mock" style="height:32px;">Any context the Communications Director should know about this graphic</div>
+                <span class="who-badge" style="background:#C45E00;">Comms Director Only</span>
+              </div>
+            </div>
+
+            <!-- POST APPROVAL OPTIONS -->
+            <div style="margin-top:14px; background:var(--lgray); border-radius:8px; padding:12px 14px; border:1px solid var(--border);">
+              <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:var(--mgray); margin-bottom:8px;">After CD Approval — What Does This Graphic Need Next?</div>
+              <div class="pf-grid">
+                <div class="pf-field field-gray" style="border-left-color:var(--dgray); background:white;">
+                  <label>Does this need registration activated?</label>
+                  <div class="checkbox-group" style="margin-top:4px;">
+                    <div class="cb-item"><div class="cb-box"></div> Yes — generate registration link</div>
+                    <div class="cb-item"><div class="cb-box checked"></div> No registration needed</div>
+                  </div>
+                  <span class="who-badge" style="background:#0E7C86;">Routes to Business Manager</span>
+                </div>
+                <div class="pf-field field-gray" style="border-left-color:var(--dgray); background:white;">
+                  <label>Does this need a Sunday Video Announcement?</label>
+                  <div class="checkbox-group" style="margin-top:4px;">
+                    <div class="cb-item"><div class="cb-box"></div> Yes — include in Sunday reel</div>
+                    <div class="cb-item"><div class="cb-box checked"></div> No announcement needed</div>
+                  </div>
+                  <span class="who-badge">Routes to Media Team after CD approval</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- SECTION D — VIDEO ANNOUNCEMENT ONLY -->
+        <div class="conditional-section" id="sec-video" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);">③ Sunday Video Announcement Details</div>
+            <div style="background:var(--burg-light); border:1.5px solid var(--burg-mid); border-radius:8px; padding:12px 14px; margin-bottom:12px; font-size:11px; color:var(--burgundy); line-height:1.6;">
+              &#128248; &nbsp;<strong>This applies to the announcement video included during worship service only.</strong> All submissions for this upcoming Sunday must be received by <strong>Wednesday at 12:00 PM CST.</strong> Any submissions received after that time will be held for the following week. Your event must be pre-approved by Pastor Epps and either already listed on the calendar or in the process of being added. The Media Team has final say on whether your announcement will be included.
+            </div>
+            <div class="pf-grid">
+              <div class="pf-field field-burg">
+                <label>Event / Announcement Title *</label>
+                <div class="input-mock">Name of event or message</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg">
+                <label>Event Date *</label>
+                <div class="input-mock">MM / DD / YYYY</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg">
+                <label>Event Start Time *</label>
+                <div class="input-mock">00:00 AM / PM</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg">
+                <label>Event End Time *</label>
+                <div class="input-mock">00:00 AM / PM</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg" style="grid-column:span 2;">
+                <label>Additional Date / Time Details</label>
+                <div class="input-mock" style="height:28px;">Multi-day events, recurring schedule, or different times each day</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg">
+                <label>Where will this event be held? *</label>
+                <div class="input-mock">Location</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg" style="grid-column:span 2;">
+                <label for="vid-script">Brief Announcement Script *</label>
+                <textarea id="vid-script" rows="4" placeholder="Type out your brief announcement exactly as you would like it read or presented — note that alterations may be made by the Media Team for time and content" style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box; resize:vertical;"></textarea>
+                <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:3px;">Submissions must be received by Wednesday at 12:00 PM CST. Submissions after this time will be held for the following week. The Media Team has final say on inclusion.</div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+              <div class="pf-field field-burg" style="grid-column:span 2;">
+                <label>Upload Announcement Content</label>
+                <div style="background:rgba(107,30,46,0.06); border:1.5px dashed var(--burg-mid); border-radius:6px; padding:14px; text-align:center;">
+                  <div style="font-size:13px; margin-bottom:4px;">&#128206;</div>
+                  <div style="font-size:11px; color:var(--burg-mid); font-weight:700;">Drop files here or Browse to upload</div>
+                  <div style="font-size:10px; color:var(--mgray); margin-top:3px;">Please use 1920×1080px for images and videos</div>
+                </div>
+                <span class="who-badge">Routes to Media Team</span>
+              </div>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- GRAPHIC TYPE (Design Only + Event with Design) -->
+        <div class="conditional-section" id="sec-graphic-type" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);" id="graphic-step-num">④ Graphic Type Needed *</div>
+            <div class="pf-field field-burg">
+              <label>Select all that apply — standard formats</label>
+              <div class="pf-grid" style="margin-top:6px;">
+                <div>
+                  <div class="cb-item"><div class="cb-box checked"></div> Sunday Announcement Slide — ProPresenter <span style="font-size:10px;color:var(--mgray);">(1920×1080px)</span></div>
+                  <div class="cb-item"><div class="cb-box"></div> Print Flier — 8.5×11</div>
+                  <div class="cb-item"><div class="cb-box"></div> Print Poster — 11×17</div>
+                  <div class="cb-item"><div class="cb-box"></div> Large Scale Banner (Outdoor)</div>
+                  <div class="cb-item"><div class="cb-box"></div> Website Banner / Graphic &nbsp;<span style="font-size:9.5px; color:var(--mgray);">— describe placement in notes</span></div>
+                </div>
+                <div>
+                  <div class="cb-item"><div class="cb-box"></div> Instagram / Facebook Post (1080×1080px)</div>
+                  <div class="cb-item"><div class="cb-box"></div> Facebook Event Image (1200×628px)</div>
+                  <div class="cb-item"><div class="cb-box"></div> Facebook Cover Image (851×315px)</div>
+                  <div class="cb-item"><div class="cb-box"></div> Email Graphic &nbsp;<span style="font-size:9.5px; color:var(--mgray);">— describe usage in notes</span></div>
+                  <div class="cb-item unlisted-trigger" onclick="toggleUnlisted()"><div class="cb-box" id="cb-unlisted"></div> Size / Format Not Listed — describe below</div>
+                </div>
+              </div>
+              <div id="unlisted-note" style="display:none; margin-top:8px;">
+                <div class="pf-field field-burg" style="margin-top:0;">
+                  <label>Describe the graphic format and how it will be used *</label>
+                  <div class="input-mock" style="height:32px;">e.g. PowerPoint slide, digital signage, bulletin insert...</div>
+                  <span class="who-badge">Designer will follow up if needed</span>
+                </div>
+              </div>
+
+              <!-- SPECIAL FORMAT REQUESTS -->
+              <div style="margin-top:12px; background:var(--lgray); border:1.5px dashed var(--border); border-radius:8px; padding:12px 14px;">
+                <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:var(--mgray); margin-bottom:8px;">Special / Custom Requests — Routes Directly to Communications Director</div>
+                <div class="pf-field field-gray" style="background:white; border-left-color:var(--dgray);">
+                  <label>Special or Custom Request &nbsp;<span style="font-weight:400; font-size:9.5px; color:var(--mgray);">Monthly Newsletter, Brochure, Campaign Materials, Urgent Request, etc.</span></label>
+                  <div class="cb-item" style="margin-bottom:6px;"><div class="cb-box" id="cb-custom" onclick="toggleSpecial('custom-note', this)"></div> I have a special or custom design request</div>
+                  <div id="custom-note" style="display:none;">
+                    <div class="input-mock" style="height:36px; margin-top:4px;">Describe your request in detail — purpose, deadline, any reference materials</div>
+                    <div style="font-size:9.5px; color:var(--dgray); font-weight:700; margin-top:4px; background:var(--lgray); padding:4px 8px; border-radius:4px;">&#128274; Routes directly to Communications Director only — designer is not notified.</div>
+                  </div>
+                  <span class="who-badge" style="background:#C45E00;">Comms Director Only</span>
+                </div>
+              </div>
+              <span class="who-badge" style="margin-top:8px; display:inline-block;">Ministry Assistant → Designer</span>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- DISTRIBUTION (Design Only + Event with Design) -->
+        <div class="conditional-section" id="sec-distribution" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:var(--gold-light); color:#8B6A0A;">⑤ Where Would You Like This Graphic Shown or Distributed?</div>
+            <div style="font-size:10.5px; color:var(--mgray); font-style:italic; margin-bottom:10px;">Selections below are requests — final placement is confirmed by the Communications Director based on scheduling and approval.</div>
+
+            <!-- MEDIA TEAM CALLOUT -->
+            <div style="background:#FFF8F9; border:2px solid var(--burgundy); border-radius:10px; padding:14px 16px; margin-bottom:14px;">
+              <div style="font-size:11px; font-weight:900; color:var(--burgundy); margin-bottom:6px;">&#127916; &nbsp;A Note to the Media Team</div>
+              <div style="font-size:11.5px; color:var(--dgray); line-height:1.65;">We hear you. For too long, communications work — routing requests, coordinating approvals, managing distribution across email, print, and text — has landed on the media team in addition to your core responsibilities in <strong>video production, sound engineering, live announcements, podcasting, and livestream broadcast</strong>. That is too much on one team's plate, and this new process is designed to change that.<br><br>Under this proposed system, the channels the media team excels at — <strong>Sunday announcements and social media</strong> — stay with you. Everything else moves to the Communications Director, whose job it is to own those channels. We want your honest feedback on whether this split feels right.</div>
+            </div>
+
+            <div class="pf-grid">
+              <div style="background:var(--burg-light); border-radius:8px; padding:12px; border:1.5px solid var(--burg-mid);">
+                <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:var(--burgundy); margin-bottom:8px;">&#127916; Media Team Channels</div>
+                <div class="cb-item"><div class="cb-box checked"></div> Sunday Announcement Reel (live &amp; livestream)</div>
+                <div class="cb-item"><div class="cb-box checked"></div> Social Media (Facebook, Instagram, YouTube)</div>
+                <div style="font-size:9.5px; color:var(--burg-mid); font-style:italic; margin-top:6px; line-height:1.5;">Routes to Media Team for ProPresenter upload, broadcast, and social scheduling.</div>
+              </div>
+              <div style="background:var(--gold-light); border-radius:8px; padding:12px; border:1.5px solid var(--gold);">
+                <div style="font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.08em; color:#8B6A0A; margin-bottom:8px;">&#128203; Comms Director Channels</div>
+                <div class="cb-item"><div class="cb-box"></div> Email Blast</div>
+                <div class="cb-item"><div class="cb-box"></div> Text Blast &nbsp;<span style="font-size:9.5px; color:var(--mgray);">(pending final approval)</span></div>
+                <div class="cb-item"><div class="cb-box"></div> Print — Physical Distribution</div>
+                <div class="cb-item"><div class="cb-box"></div> Church Website</div>
+                <div style="font-size:9.5px; color:#8B6A0A; font-style:italic; margin-top:6px; line-height:1.5;">Routes to Comms Director for scheduling, deployment, and calendar coordination.</div>
+              </div>
+            </div>
+
+            <!-- RUN SCHEDULE -->
+            <div class="pf-grid" style="margin-top:10px;">
+              <div class="pf-field field-gold">
+                <label>Run Schedule *</label>
+                <div class="checkbox-group" style="margin-top:4px;">
+                  <div class="cb-item" onclick="toggleRecurring(false)"><div class="cb-box checked" id="cb-onetime"></div> One-time</div>
+                  <div class="cb-item" onclick="toggleRecurring(true)"><div class="cb-box" id="cb-recurring"></div> Recurring</div>
+                </div>
+                <div id="recurring-dates" style="display:none; margin-top:8px;">
+                  <div class="pf-grid">
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; text-transform:uppercase; color:#8B6A0A; display:block; margin-bottom:3px;">Start Date *</label>
+                      <div class="input-mock">MM / DD / YYYY</div>
+                    </div>
+                    <div>
+                      <label style="font-size:9.5px; font-weight:700; text-transform:uppercase; color:#8B6A0A; display:block; margin-bottom:3px;">End Date *</label>
+                      <div class="input-mock">MM / DD / YYYY</div>
+                    </div>
+                  </div>
+                  <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:4px;">Comms Director will confirm final run schedule based on calendar availability.</div>
+                </div>
+                <span class="who-badge">Routes to Comms Director</span>
+              </div>
+              <div class="pf-field field-gold">
+                <label>Date Needed By *</label>
+                <div class="input-mock">MM / DD / YYYY</div>
+                <div style="font-size:9.5px; color:var(--mgray); font-style:italic; margin-top:3px;">Standard turnaround: 2 business days to first draft. Requests submitted after Tuesday EOD are flagged at-risk for Sunday delivery. <strong>Thursday at Noon is the approval deadline — not submission deadline.</strong></div>
+                <span class="who-badge">Routes to Designer</span>
+              </div>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- UPLOADS (Design Only + Event with Design) -->
+        <div class="conditional-section" id="sec-uploads" style="display:none;">
+          <div class="pf-section">
+            <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);">⑥ File Uploads — Optional but Helpful</div>
+            <div class="pf-field field-burg">
+              <label>Upload any of the following if available</label>
+              <div style="font-size:10.5px; color:var(--mgray); font-style:italic; margin:5px 0 8px;">Upload any screenshots of design inspiration, guest speaker photos you want included, photos from previous ministry events you'd like to reference, logos, or any other visual assets for the designer.</div>
+              <div style="background:rgba(107,30,46,0.06); border:1.5px dashed var(--burg-mid); border-radius:6px; padding:14px; text-align:center;">
+                <div style="font-size:13px; margin-bottom:4px;">&#128206;</div>
+                <div style="font-size:11px; color:var(--burg-mid); font-weight:700;">Drop files here or Browse to upload</div>
+                <div style="font-size:10px; color:var(--mgray); margin-top:3px;">Accepts JPG, PNG, PDF — multiple files allowed</div>
+              </div>
+              <span class="who-badge">Ministry Assistant → Designer</span>
+            </div>
+          </div>
+          <hr class="pf-divider">
+        </div>
+
+        <!-- ADDITIONAL NOTES (always shown) -->
+        <div class="pf-section">
+          <div class="pf-section-label" style="background:var(--burg-light); color:var(--burgundy);">⑦ Additional Notes</div>
+          <div class="pf-field field-burg">
+            <label for="additional-notes">Additional Details</label>
+            <textarea id="additional-notes" rows="3" placeholder="Add any additional details, preferences, or context not captured above. You may also include a link to a reference image, shared folder, or existing event page." style="width:100%; padding:7px 10px; border:1.5px solid var(--burg-mid); border-radius:5px; font-size:12px; font-family:inherit; color:var(--dgray); background:white; box-sizing:border-box; resize:vertical;"></textarea>
+            <span class="who-badge">Ministry Assistant</span>
+          </div>
+        </div>
+
+        <hr class="pf-divider">
+
+        <!-- AUTO FIELDS -->
+        <div class="pf-section">
+          <div class="pf-section-label" style="background:#ECEEF0; color:#708090;">⑧ Handled Automatically by ClickUp</div>
+          <div class="pf-grid">
+            <div class="pf-field field-navy">
+              <label>Submission Timestamp</label>
+              <div class="input-mock">Auto-logged at submission</div>
+              <span class="who-badge" style="background:#708090;">ClickUp System</span>
+            </div>
+            <div class="pf-field field-navy">
+              <label>Assigned To</label>
+              <div class="input-mock">Auto-assigned based on request type</div>
+              <span class="who-badge" style="background:#708090;">ClickUp System</span>
+            </div>
+            <div class="pf-field field-navy">
+              <label>At-Risk Deadline Flag</label>
+              <div class="input-mock">Auto-flagged if submitted after Tue EOD</div>
+              <span class="who-badge" style="background:#708090;">ClickUp System</span>
+            </div>
+            <div class="pf-field field-navy">
+              <label>Status Tracking</label>
+              <div class="input-mock">Submitted → In Review → In Design → CD Check → Approved → Media</div>
+              <span class="who-badge" style="background:#708090;">ClickUp System</span>
+            </div>
+            <div class="pf-field field-navy">
+              <label>Submitter Confirmation Copy</label>
+              <div class="input-mock">Auto-emailed to submitter on submission</div>
+              <span class="who-badge" style="background:#708090;">ClickUp System</span>
+            </div>
+            <div class="pf-field field-navy">
+              <label>Preferred File Format for Media Team</label>
+              <div class="input-mock" style="font-style:normal; font-size:11px; color:var(--dgray);">&#9660; PNG / JPG / MP4 / PDF / Other</div>
+              <span class="who-badge">Routes to Media Team</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PRINT / SAVE AS PDF BUTTON -->
+      <div style="margin:24px 0 8px; padding:18px 20px; background:#F8F9FA; border-radius:10px; border:1.5px dashed #CBD0D8; text-align:center;">
+        <button onclick="window.print()" style="background:var(--burgundy); color:white; border:none; border-radius:6px; padding:11px 28px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; letter-spacing:0.03em;">
+          🖨 &nbsp;Print / Save Summary as PDF
+        </button>
+        <div style="font-size:10.5px; color:var(--mgray); font-style:italic; margin-top:10px; line-height:1.6;">
+          In the live system, a formatted PDF summary is automatically emailed to the designer upon submission via JotForm — no manual action required.<br>
+          <span style="font-size:10px;">To preview how this looks, fill in the fields above and use this button to print or save as PDF.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3 — FLOW ═══ -->
+  <div class="section" id="section3">
+    <div class="section-eyebrow">Section 4 of 4</div>
+    <div class="section-title">Proposed Communications Request Flow</div>
+    <div class="section-subtitle">Once the unified form is submitted, here is exactly what happens — who gets notified, who reviews, who approves, and when it reaches the media team. Every step is automatic. Nothing routes through email.</div>
+
+    <!-- STANDARD FLOW -->
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="fs-head" style="background:var(--burgundy);">
+          <div class="fs-num" style="background:var(--gold);">1</div>
+          <div class="fs-title">Ministry Submits Request</div>
+        </div>
+        <div class="fs-body">
+          <div class="fs-owner" style="color:var(--burgundy);">Ministry Assistant or Liaison</div>
+          <div class="fs-desc">Fills out the unified ClickUp intake form. One submission covers the graphic request and — if applicable — triggers the registration track simultaneously.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-head" style="background:var(--navy);">
+          <div class="fs-num" style="background:var(--gold);">2</div>
+          <div class="fs-title">Auto-Routes to Designer</div>
+        </div>
+        <div class="fs-body">
+          <div class="fs-owner" style="color:var(--navy);">ClickUp Automation</div>
+          <div class="fs-desc">Instantly assigned to the designer. Comms Director is notified and can intercept and take the work based on current workload. No email. No forwarding.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-head" style="background:var(--navy);">
+          <div class="fs-num" style="background:var(--gold);">3</div>
+          <div class="fs-title">Designer Uploads Draft</div>
+        </div>
+        <div class="fs-body">
+          <div class="fs-owner" style="color:var(--navy);">Designer / Comms Director</div>
+          <div class="fs-desc">Draft uploaded directly into the ClickUp task. Ministry assistant and leader notified automatically. All versions saved in one place.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-head" style="background:var(--burgundy);">
+          <div class="fs-num" style="background:var(--gold);">4</div>
+          <div class="fs-title">Ministry Reviews On the Graphic</div>
+        </div>
+        <div class="fs-body">
+          <div class="fs-owner" style="color:var(--burgundy);">Ministry Assistant &amp; / or Leader</div>
+          <div class="fs-desc">Click directly on the image to pin a comment at the exact location. No more describing changes in text. Approve or request edits.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector-line">Edits requested → returns to designer automatically &nbsp;|&nbsp; Approved → routes to Communications Director</div>
+
+    <div class="flow-steps" style="grid-template-columns:1fr 1fr; max-width:480px;">
+      <div class="flow-step">
+        <div class="fs-head" style="background:var(--gold);">
+          <div class="fs-num" style="background:var(--burgundy);">5</div>
+          <div class="fs-title">Comms Director Final Check</div>
+        </div>
+        <div class="fs-body">
+          <div class="fs-owner" style="color:#8B6A0A;">Communications Director</div>
+          <div class="fs-desc">Brand check, correct file specs for each distribution channel, and run schedule confirmed. Passes → goes to media. Fails → back to designer only.</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-head" style="background:var(--dgray);">
+          <div class="fs-num" style="background:var(--gold);">6</div>
+          <div class="fs-title">Media Team Receives Final File</div>
+        </div>
+        <div class="fs-body">
+          <div class="fs-owner" style="color:var(--dgray);">Media Team</div>
+          <div class="fs-desc">Receives only fully approved, spec-checked, brand-compliant files. Their role is production and upload only — not review.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEADLINE -->
+    <div class="deadline-box">
+      <div class="deadline-icon">⏰</div>
+      <div>
+        <h4>The Only Hard Deadline: Thursday at Noon</h4>
+        <p>This is an <strong>approval deadline — not a submission deadline.</strong> Requests can come in any day. What matters is that the graphic is fully approved and in the media team's hands by Thursday at Noon to run on Sunday. Missed that window? It holds until the following Sunday. This protects the media team and puts the accountability where it belongs: with the submitter.</p>
+      </div>
+    </div>
+
+    <!-- PAID TRACK -->
+    <div class="paid-track">
+      <h4>⚡ Paid Event Registration — Parallel Track (Runs Simultaneously with Design)</h4>
+      <div class="paid-steps">
+        <div class="ps-item">
+          <div class="ps-num">Step 1F</div>
+          <div class="ps-title">Ministry flags payment at intake</div>
+          <div class="ps-desc">Selects "Paid Registration" on the unified form. Enters category names and prices. That is the only thing the ministry assistant does.</div>
+        </div>
+        <div class="ps-item">
+          <div class="ps-num">Step 2F</div>
+          <div class="ps-title">Comms team configures JotForm</div>
+          <div class="ps-desc">Opens pre-built template, updates category labels + prices + event name only. ~3 minutes. Everything else is locked.</div>
+        </div>
+        <div class="ps-item">
+          <div class="ps-num">Step 3F</div>
+          <div class="ps-title">Business Manager approves</div>
+          <div class="ps-desc">Receives notification with form preview. Confirms pricing and activates payment. One click. No building. No form construction.</div>
+        </div>
+        <div class="ps-item">
+          <div class="ps-num">Step 4F</div>
+          <div class="ps-title">QR code auto-generated</div>
+          <div class="ps-desc">Form goes live. JotForm auto-creates the QR code. Delivered to Comms Director for embed into the final approved flier before media handoff.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELIVERY -->
+    <div style="font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:0.1em; color:var(--mgray); margin-bottom:10px;">Final Graphic Distribution — Where It Goes on Sunday and Beyond</div>
+    <div class="delivery-row">
+      <div class="d-chip"><div class="d-icon">📺</div><div class="d-label">ProPresenter Sunday Announcement Reel</div></div>
+      <div class="d-chip"><div class="d-icon">📡</div><div class="d-label">Boxcast → YouTube, Facebook &amp; Website Live</div></div>
+      <div class="d-chip"><div class="d-icon">📱</div><div class="d-label">Social Media Facebook, Instagram, YouTube</div></div>
+      <div class="d-chip"><div class="d-icon">✉️</div><div class="d-label">MailChimp Email Blast</div></div>
+      <div class="d-chip"><div class="d-icon">💬</div><div class="d-label">Clearstream Text Blast</div></div>
+      <div class="d-chip"><div class="d-icon">🖨️</div><div class="d-label">Print Distribution (if applicable)</div></div>
+    </div>
+  </div>
+
+  <!-- ═══ FEEDBACK SECTION ═══ -->
+  <div class="feedback-section" id="feedback">
+    <div class="section-eyebrow">Your Voice Was Heard — Now Tell Us If We Got It Right</div>
+    <div class="section-title" style="margin-bottom:8px;">Version 2 Feedback — Did We Get It Right?</div>
+    <div class="section-subtitle">Every change in this updated version came directly from your input. Please review the proposed updates and let us know if the changes address your concerns, or if there is anything we missed. Your continued feedback shapes what gets built and how it gets trained.</div>
+    <div class="section-subtitle" style="margin-top:8px;">When you click the button below, an email will open pre-addressed to Shaniqua with three sections to guide your reply. Fill in as much or as little as you'd like under each one.</div>
+
+    <div class="feedback-cards">
+      <div class="fb-card">
+        <div class="fb-card-num">1</div>
+        <h4>What Still Works</h4>
+        <p>Anything in this proposed flow that makes sense for how you currently operate, or that would genuinely make your part of the process easier.</p>
+      </div>
+      <div class="fb-card">
+        <div class="fb-card-num">2</div>
+        <h4>What Still Needs Adjustment</h4>
+        <p>Anything that feels off, missing, or that you know from experience won't work the way it's described. Be as specific as you can.</p>
+      </div>
+      <div class="fb-card">
+        <div class="fb-card-num">3</div>
+        <h4>Your Biggest Remaining Question</h4>
+        <p>The one thing you want answered before this moves forward. No question is too small — if it's on your mind, it matters.</p>
+      </div>
+    </div>
+
+    <div class="feedback-cta">
+      <p>Clicking the button below will open a pre-addressed email with the three sections above already in the body.<br>Just fill in your thoughts and hit send. It takes less than 5 minutes.</p>
+      <a class="feedback-btn"
+         href="mailto:Shaniqua7179@gmail.com?subject=CMBC%20Process%20Flow%20Feedback%20%E2%80%94%20%5BYour%20Name%5D&body=Hi%20Shaniqua%2C%0A%0AHere%20is%20my%20feedback%20on%20the%20proposed%20Communications%20%26%20Design%20Request%20Process%3A%0A%0A%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%0A1.%20WHAT%20WORKS%0A%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%0A%5BType%20your%20thoughts%20here%5D%0A%0A%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%0A2.%20WHAT%20NEEDS%20ADJUSTMENT%0A%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%0A%5BType%20your%20thoughts%20here%5D%0A%0A%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%0A3.%20MY%20BIGGEST%20QUESTION%0A%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%E2%80%94%0A%5BType%20your%20question%20here%5D%0A%0AThank%20you!">
+        ✏ &nbsp;Send My Feedback to Shaniqua
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="doc-footer">
+    <span><strong>Community Missionary Baptist Church</strong> &nbsp;•&nbsp; Communications &amp; Marketing Director &nbsp;•&nbsp; Internal Draft — Not for Distribution</span>
+    <span>Feedback requested by: <strong>[INSERT DEADLINE DATE]</strong></span>
+  </div>
+
+</div>
+<script>
+function toggleCB(itemEl) {
+  var box = itemEl.querySelector('.cb-box');
+  if (box) box.classList.toggle('checked');
+}
+
+function toggleLocationFree(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  // Toggle open/close only when clicking the parent cb-item, not the input inside
+  if (el.style.display === 'none') {
+    el.style.display = 'block';
+    // Also check the checkbox visually
+    const cbId = 'cb-' + id.replace('-', '-');
+    const box = document.getElementById('cb-' + id);
+    if (box) box.classList.add('checked');
+    // Focus the input inside
+    const input = el.querySelector('input');
+    if (input) setTimeout(function(){ input.focus(); }, 50);
+  } else {
+    el.style.display = 'none';
+    const box = document.getElementById('cb-' + id);
+    if (box) box.classList.remove('checked');
+  }
+}
+
+function setDuration(type) {
+  var ids = ['single','two','three','multi'];
+  ids.forEach(function(t) {
+    var box = document.getElementById('dur-' + t);
+    if (box) box.classList.remove('checked');
+  });
+  var sel = document.getElementById('dur-' + type);
+  if (sel) sel.classList.add('checked');
+
+  var day2 = document.getElementById('day2-row');
+  var day3 = document.getElementById('day3-row');
+
+  if (type === 'single' || type === 'multi') {
+    if (day2) day2.style.display = 'none';
+    if (day3) day3.style.display = 'none';
+  } else if (type === 'two') {
+    if (day2) day2.style.display = 'block';
+    if (day3) day3.style.display = 'none';
+  } else if (type === 'three') {
+    if (day2) day2.style.display = 'block';
+    if (day3) day3.style.display = 'block';
+  }
+}
+
+function setRequestType(type) {
+  // Reset all radio boxes
+  ['design','event','internal','video'].forEach(function(t) {
+    var box = document.getElementById('rb-' + t);
+    if (box) box.classList.remove('checked');
+  });
+  var sel = document.getElementById('rb-' + type);
+  if (sel) sel.classList.add('checked');
+
+  // Hide all conditional sections first
+  ['sec-design','sec-event','sec-internal','sec-video','sec-graphic-type','sec-distribution','sec-uploads'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // Reset approval states
+  ['approvalAlertEvent','approvalConfirmedEvent'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.remove('visible');
+  });
+  var gate = document.getElementById('eventFieldsGate');
+  if (gate) gate.classList.remove('unlocked');
+  document.querySelectorAll('.approval-btn').forEach(function(btn) { btn.classList.remove('active'); });
+
+  if (type === 'design') {
+    document.getElementById('sec-design').style.display = 'block';
+    document.getElementById('sec-graphic-type').style.display = 'block';
+    document.getElementById('sec-distribution').style.display = 'block';
+    document.getElementById('sec-uploads').style.display = 'block';
+  } else if (type === 'event') {
+    document.getElementById('sec-event').style.display = 'block';
+    document.getElementById('sec-graphic-type').style.display = 'block';
+    document.getElementById('sec-distribution').style.display = 'block';
+    document.getElementById('sec-uploads').style.display = 'block';
+  } else if (type === 'internal') {
+    document.getElementById('sec-internal').style.display = 'block';
+  } else if (type === 'video') {
+    document.getElementById('sec-video').style.display = 'block';
+  }
+}
+
+function handleApproval(context, approved) {
+  var alertEl = document.getElementById('approvalAlert' + (context === 'event' ? 'Event' : ''));
+  var confirmed = document.getElementById('approvalConfirmed' + (context === 'event' ? 'Event' : ''));
+  var gate = document.getElementById(context === 'event' ? 'eventFieldsGate' : 'formBodyGate');
+  var yesBtn = document.querySelector('#sec-' + context + ' .approval-btn.yes');
+  var noBtn = document.querySelector('#sec-' + context + ' .approval-btn.no');
+
+  if (yesBtn) yesBtn.classList.remove('active');
+  if (noBtn) noBtn.classList.remove('active');
+
+  if (approved) {
+    if (yesBtn) yesBtn.classList.add('active');
+    if (alertEl) alertEl.classList.remove('visible');
+    if (confirmed) confirmed.classList.add('visible');
+    if (gate) gate.classList.add('unlocked');
+  } else {
+    if (noBtn) noBtn.classList.add('active');
+    if (confirmed) confirmed.classList.remove('visible');
+    if (alertEl) alertEl.classList.add('visible');
+    if (gate) gate.classList.remove('unlocked');
+    setTimeout(function() {
+      if (alertEl) alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+  }
+}
+
+function togglePayment(isPaid) {
+  var nopay = document.getElementById('cb-nopay');
+  var pay = document.getElementById('cb-pay');
+  var fields = document.getElementById('paid-fields');
+  if (isPaid) {
+    nopay.classList.remove('checked');
+    pay.classList.add('checked');
+    fields.style.display = 'block';
+  } else {
+    pay.classList.remove('checked');
+    nopay.classList.add('checked');
+    fields.style.display = 'none';
+  }
+}
+
+function toggleVideoAnnouncement(isYes) {
+  var yes = document.getElementById('cb-vidyes');
+  var no = document.getElementById('cb-vidno');
+  var fields = document.getElementById('video-announcement-fields');
+  if (isYes) {
+    no.classList.remove('checked');
+    yes.classList.add('checked');
+    fields.style.display = 'block';
+  } else {
+    yes.classList.remove('checked');
+    no.classList.add('checked');
+    fields.style.display = 'none';
+  }
+}
+
+function toggleUnlisted() {
+  var box = document.getElementById('cb-unlisted');
+  var note = document.getElementById('unlisted-note');
+  box.classList.toggle('checked');
+  note.style.display = box.classList.contains('checked') ? 'block' : 'none';
+}
+
+function toggleSpecial(noteId, boxEl) {
+  boxEl.classList.toggle('checked');
+  var note = document.getElementById(noteId);
+  note.style.display = boxEl.classList.contains('checked') ? 'block' : 'none';
+}
+
+function toggleRecurring(isRecurring) {
+  var onetime = document.getElementById('cb-onetime');
+  var recurring = document.getElementById('cb-recurring');
+  var dates = document.getElementById('recurring-dates');
+  if (isRecurring) {
+    onetime.classList.remove('checked');
+    recurring.classList.add('checked');
+    dates.style.display = 'block';
+  } else {
+    recurring.classList.remove('checked');
+    onetime.classList.add('checked');
+    dates.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
